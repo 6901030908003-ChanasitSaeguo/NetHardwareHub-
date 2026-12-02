@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อุปกรณ์เครือข่ายคอมพิวเตอร์ (Computer Network Devices) - แหล่งเรียนรู้ด้านไอที</title>
+    
+    <!-- Google Fonts: Prompt สำหรับหัวข้อและ UI, Sarabun สำหรับเนื้อหาอ่านสบายตา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        mint: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'flow': 'dash 2s linear infinite',
+                    },
+                    keyframes: {
+                        dash: {
+                            'to': { 'stroke-dashoffset': '-20' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Smooth Transitions */
+        body {
+            font-family: 'Prompt', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .font-sarabun {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* Grid Background Pattern */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+        }
+        /* Custom Modal Animation */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-tech-500 selection:text-white">
+
+    <!-- 1. Sticky Navbar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tech-600 to-mint-500 flex items-center justify-center text-white shadow-lg shadow-tech-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-network-wired text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">NetLearn<span class="text-tech-500">.TH</span></span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">IT & Networking Hub</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#devices" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-tech-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-tech-400 dark:hover:bg-slate-800 transition">อุปกรณ์เครือข่าย</a>
+                    <a href="#comparison" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-tech-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-tech-400 dark:hover:bg-slate-800 transition">ตารางเปรียบเทียบ</a>
+                    <a href="#topology" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-tech-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-tech-400 dark:hover:bg-slate-800 transition">แผนภาพจำลอง</a>
+                    <a href="#quiz" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-tech-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-tech-400 dark:hover:bg-slate-800 transition">แบบทดสอบ</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" aria-label="สลับโหมดมืด/สว่าง" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus:outline-none focus:ring-2 focus:ring-tech-500">
+                        <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+                    
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+            <a href="#devices" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-tech-50 dark:hover:bg-slate-800">อุปกรณ์เครือข่าย</a>
+            <a href="#comparison" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-tech-50 dark:hover:bg-slate-800">ตารางเปรียบเทียบ</a>
+            <a href="#topology" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-tech-50 dark:hover:bg-slate-800">แผนภาพจำลอง</a>
+            <a href="#quiz" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-tech-50 dark:hover:bg-slate-800">แบบทดสอบความรู้</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="relative overflow-hidden bg-grid-pattern pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-200/80 dark:border-slate-800/80">
+        <!-- Decorative Glow Orbs -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-tech-500/15 dark:bg-tech-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-mint-500/15 dark:bg-mint-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tech-100/80 dark:bg-tech-950/90 border border-tech-200 dark:border-tech-800 text-tech-800 dark:text-tech-300 text-xs sm:text-sm font-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-mint-500 animate-ping"></span>
+                <span>คู่มือเรียนรู้พื้นฐานระบบเครือข่ายคอมพิวเตอร์ (OSI Model & Hardware)</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight">
+                เจาะลึก<span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-600 to-mint-500 dark:from-tech-400 dark:to-mint-400">อุปกรณ์เครือข่ายคอมพิวเตอร์</span>
+                <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-600 dark:text-slate-300 mt-2">(Computer Network Devices)</span>
+            </h1>
+
+            <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300 font-sarabun leading-relaxed">
+                ทำความรู้จักกับหัวใจสำคัญของโครงสร้างพื้นฐานด้านไอที เรียนรู้หน้าที่ หลักการทำงาน และระดับชั้น OSI Layer ของอุปกรณ์ฮาร์ดแวร์ที่ทำหน้าที่เชื่อมต่อ จัดเส้นทาง และรักษาความปลอดภัยในการรับส่งข้อมูลบนโลกดิจิทัล
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#devices" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-tech-600 to-tech-500 hover:from-tech-700 hover:to-tech-600 text-white font-medium shadow-lg shadow-tech-500/30 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-server"></i>
+                    <span>สำรวจอุปกรณ์เครือข่าย (Explore Devices)</span>
+                </a>
+                <a href="#quiz" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium border border-slate-300 dark:border-slate-700 shadow-sm flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-clipboard-question text-mint-500"></i>
+                    <span>ทำแบบทดสอบ (Take Quiz)</span>
+                </a>
+            </div>
+
+            <!-- Quick Stats / Highlights -->
+            <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 backdrop-blur-sm">
+                    <div class="text-2xl font-bold text-tech-600 dark:text-tech-400">8 ชนิด</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">อุปกรณ์เครือข่ายหลัก</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 backdrop-blur-sm">
+                    <div class="text-2xl font-bold text-mint-600 dark:text-mint-400">Layer 1 - 7</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">อ้างอิงมาตรฐาน OSI Model</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 backdrop-blur-sm">
+                    <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Interactive</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">แผนภาพจำลองการส่งข้อมูล</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 backdrop-blur-sm">
+                    <div class="text-2xl font-bold text-amber-600 dark:text-amber-400">5 ข้อ</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">แบบทดสอบพร้อมเฉลยละเอียด</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Device Catalog & Filter Section -->
+    <section id="devices" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="text-tech-600 dark:text-tech-400 font-semibold text-sm tracking-wider uppercase">Hardware Catalog</span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">อุปกรณ์เครือข่ายคอมพิวเตอร์หลัก</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-3 font-sarabun">เลือกหมวดหมู่หรือค้นหาชื่ออุปกรณ์ที่สนใจ จากนั้นคลิกที่การ์ดเพื่อเจาะลึกหลักการทำงาน จุดเด่น และข้อจำกัด</p>
+        </div>
+
+        <!-- Filter Tabs & Search Bar Controls -->
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2" id="filter-tabs">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition bg-tech-600 text-white shadow-sm">
+                    ทั้งหมด (All)
+                </button>
+                <button data-filter="basic" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    อุปกรณ์เชื่อมต่อพื้นฐาน
+                </button>
+                <button data-filter="routing" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    จัดเส้นทางและกระจายสัญญาณ
+                </button>
+                <button data-filter="security" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    ความปลอดภัยและไร้สาย
+                </button>
+            </div>
+
+            <!-- Real-time Search Input -->
+            <div class="relative min-w-[260px] sm:min-w-[300px]">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="search-input" placeholder="ค้นหาอุปกรณ์ เช่น Router, Layer 2..." 
+                    class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-tech-500 transition">
+                <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Devices Grid Container -->
+        <div id="devices-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Cards will be dynamically injected by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+            <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400 text-2xl mb-3">
+                <i class="fa-solid fa-search"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-800 dark:text-white">ไม่พบอุปกรณ์ที่ตรงกับการค้นหา</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ลองเปลี่ยนคำค้นหา หรือกดเลือกหมวดหมู่ "ทั้งหมด"</p>
+            <button id="reset-filter-btn" class="mt-4 px-4 py-2 rounded-xl bg-tech-600 text-white text-sm font-medium hover:bg-tech-700 transition">แสดงอุปกรณ์ทั้งหมด</button>
+        </div>
+    </section>
+
+    <!-- 4. Comparison Section (Hub vs Switch vs Router) -->
+    <section id="comparison" class="py-16 lg:py-24 bg-slate-100/80 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-mint-600 dark:text-mint-400 font-semibold text-sm tracking-wider uppercase">Side-by-Side Comparison</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">เปรียบเทียบอุปกรณ์ที่มักสับสน</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 font-sarabun">ความแตกต่างระหว่าง <strong class="text-slate-800 dark:text-slate-200">Hub, Switch และ Router</strong> ซึ่งมีหน้าตาภายนอกคล้ายกันแต่ทำงานคนละระดับชั้น</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <table class="w-full text-left border-collapse min-w-[760px]">
+                    <thead>
+                        <tr class="bg-slate-900 dark:bg-slate-950 text-white">
+                            <th class="py-4 px-6 font-semibold text-sm w-1/5 border-b border-slate-800">หัวข้อเปรียบเทียบ</th>
+                            <th class="py-4 px-6 font-semibold text-base w-1/4 border-b border-slate-800">
+                                <div class="flex items-center gap-2 text-amber-400">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                    <span>Hub (ฮับ)</span>
+                                </div>
+                            </th>
+                            <th class="py-4 px-6 font-semibold text-base w-1/4 border-b border-slate-800">
+                                <div class="flex items-center gap-2 text-tech-400">
+                                    <i class="fa-solid fa-code-branch"></i>
+                                    <span>Switch (สวิตช์)</span>
+                                </div>
+                            </th>
+                            <th class="py-4 px-6 font-semibold text-base w-3/10 border-b border-slate-800">
+                                <div class="flex items-center gap-2 text-mint-400">
+                                    <i class="fa-solid fa-route"></i>
+                                    <span>Router (เราเตอร์)</span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm font-sarabun">
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                            <td class="py-4 px-6 font-sans font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30">ระดับ OSI Layer</td>
+                            <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-sans font-medium text-xs">Layer 1 (Physical)</span></td>
+                            <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-md bg-tech-100 dark:bg-tech-950 text-tech-800 dark:text-tech-300 font-sans font-medium text-xs">Layer 2 (Data Link)</span></td>
+                            <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-md bg-mint-100 dark:bg-mint-950 text-mint-800 dark:text-mint-300 font-sans font-medium text-xs">Layer 3 (Network)</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                            <td class="py-4 px-6 font-sans font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30">วิธีการส่งข้อมูล</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">ส่งกระจายไปยัง<strong>ทุกพอร์ต (Broadcast)</strong> ที่เชื่อมต่ออยู่ ไม่สนใจว่าใครคือผู้รับ</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">ส่งตรงเฉพาะไปยัง<strong>พอร์ตปลายทาง (Unicast)</strong> ที่ต้องการเท่านั้น</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">วิเคราะห์เส้นทาง (Routing) และส่งแพ็กเก็ตข้ามไปยัง<strong>เครือข่ายปลายทาง</strong></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                            <td class="py-4 px-6 font-sans font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30">Address ที่ใช้อ้างอิง</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">ไม่ใช้ Address ใดๆ (ทำงานกับสัญญาณไฟฟ้าล้วนๆ)</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">ใช้ <strong>MAC Address</strong> (จดจำไว้ในตาราง MAC Address Table)</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">ใช้ <strong>IP Address</strong> (อ้างอิงจากตาราง Routing Table)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                            <td class="py-4 px-6 font-sans font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30">ความเร็วและความปลอดภัย</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">ช้า เกิดการชนกันของข้อมูล (Collision) สูง และดักจับข้อมูลได้ง่าย</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">ความเร็วสูง แยก Collision Domain ในแต่ละพอร์ต ปลอดภัยกว่า Hub</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">บริหารจัดการทราฟฟิกได้ดี มีระบบ NAT และ Firewall เบื้องต้นในตัว</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                            <td class="py-4 px-6 font-sans font-semibold text-slate-800 dark:text-slate-200 bg-slate-50/50 dark:bg-slate-800/30">ลักษณะการใช้งาน</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">เลิกใช้งานในปัจจุบันแล้ว (ถูกแทนที่ด้วย Switch ทั้งหมด)</td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">เชื่อมต่อคอมพิวเตอร์และอุปกรณ์ภายใน<strong>วงเครือข่ายเดียวกัน (LAN)</strong></td>
+                            <td class="py-4 px-6 text-slate-600 dark:text-slate-300">เชื่อมต่อ<strong>เครือข่ายต่างวงกัน</strong> เช่น เชื่อมวง LAN เข้ากับอินเทอร์เน็ต</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Network Topology Diagram Section -->
+    <section id="topology" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-tech-600 dark:text-tech-400 font-semibold text-sm tracking-wider uppercase">Interactive Topology</span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">แผนภาพจำลองการเชื่อมต่อเครือข่าย</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-3 font-sarabun">ลอง<strong>คลิกที่ไอคอนอุปกรณ์แต่ละตัว</strong>ในแผนผังเครือข่ายบ้าน/สำนักงานขนาดเล็กด้านล่าง เพื่อดูเส้นทางและหน้าที่การทำงานของข้อมูลในแต่ละจุด</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Visual Topology Box (7 Cols) -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg relative overflow-hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-tech-100 dark:bg-tech-950 text-tech-700 dark:text-tech-300">
+                        <i class="fa-solid fa-circle-nodes mr-1.5"></i>SOHO Network Architecture
+                    </span>
+                    <span class="text-xs text-slate-400">คลิกที่อุปกรณ์เพื่อดูข้อมูล</span>
+                </div>
+
+                <!-- Interactive Node Flow Layout -->
+                <div class="relative flex flex-col items-center space-y-6 py-2">
+                    
+                    <!-- Row 1: Internet -> Modem -> Firewall -->
+                    <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 w-full">
+                        <!-- Node: Internet -->
+                        <button onclick="selectNode('internet')" id="node-internet" class="topo-node group flex flex-col items-center p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-tech-500 transition w-24 sm:w-28">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl mb-1.5 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Internet</span>
+                            <span class="text-[10px] text-slate-500">ผู้ให้บริการ ISP</span>
+                        </button>
+
+                        <i class="fa-solid fa-arrow-right-long text-tech-500 animate-pulse hidden sm:block"></i>
+                        <i class="fa-solid fa-arrow-down-long text-tech-500 animate-pulse sm:hidden"></i>
+
+                        <!-- Node: Modem -->
+                        <button onclick="selectNode('modem')" id="node-modem" class="topo-node group flex flex-col items-center p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-tech-500 transition w-24 sm:w-28">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-1.5 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Modem</span>
+                            <span class="text-[10px] text-slate-500">แปลงสัญญาณ</span>
+                        </button>
+
+                        <i class="fa-solid fa-arrow-right-long text-tech-500 animate-pulse hidden sm:block"></i>
+                        <i class="fa-solid fa-arrow-down-long text-tech-500 animate-pulse sm:hidden"></i>
+
+                        <!-- Node: Firewall -->
+                        <button onclick="selectNode('firewall')" id="node-firewall" class="topo-node group flex flex-col items-center p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-tech-500 transition w-24 sm:w-28">
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl mb-1.5 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Firewall</span>
+                            <span class="text-[10px] text-slate-500">คัดกรองภัยคุกคาม</span>
+                        </button>
+                    </div>
+
+                    <!-- Connector Down -->
+                    <div class="flex items-center justify-center">
+                        <div class="h-7 w-0.5 bg-gradient-to-b from-tech-500 to-mint-500 relative">
+                            <i class="fa-solid fa-chevron-down text-mint-500 text-xs absolute -bottom-2 -left-[4.5px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Router -> Switch -->
+                    <div class="flex items-center justify-center gap-6 sm:gap-10 w-full">
+                        <!-- Node: Router -->
+                        <button onclick="selectNode('router')" id="node-router" class="topo-node active-node group flex flex-col items-center p-3.5 rounded-2xl border-2 border-tech-500 bg-tech-50/70 dark:bg-tech-950/60 shadow-md shadow-tech-500/10 transition w-28 sm:w-32">
+                            <div class="w-12 h-12 rounded-xl bg-tech-500 text-white flex items-center justify-center text-xl mb-1.5 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-route"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-900 dark:text-white">Router</span>
+                            <span class="text-[10px] text-tech-600 dark:text-tech-400 font-medium">จัดเส้นทาง IP</span>
+                        </button>
+
+                        <i class="fa-solid fa-arrows-left-right text-mint-500 text-lg"></i>
+
+                        <!-- Node: Switch -->
+                        <button onclick="selectNode('switch')" id="node-switch" class="topo-node group flex flex-col items-center p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-tech-500 transition w-28 sm:w-32">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-1.5 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Switch</span>
+                            <span class="text-[10px] text-slate-500">กระจายสาย LAN</span>
+                        </button>
+                    </div>
+
+                    <!-- Branching Connectors -->
+                    <div class="w-48 sm:w-64 h-6 border-t-2 border-x-2 border-dashed border-slate-300 dark:border-slate-600 rounded-t-xl"></div>
+
+                    <!-- Row 3: End Devices (PC via NIC & Smartphone via Access Point) -->
+                    <div class="grid grid-cols-2 gap-4 sm:gap-8 w-full max-w-md">
+                        <!-- Branch A: PC / NIC -->
+                        <button onclick="selectNode('pc')" id="node-pc" class="topo-node group flex flex-col items-center p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-tech-500 transition">
+                            <div class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xl mb-1.5 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-desktop"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">PC (ผ่าน NIC)</span>
+                            <span class="text-[10px] text-slate-500">เชื่อมต่อแบบมีสาย</span>
+                        </button>
+
+                        <!-- Branch B: Access Point -> Smartphone -->
+                        <button onclick="selectNode('ap')" id="node-ap" class="topo-node group flex flex-col items-center p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-tech-500 transition">
+                            <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-1.5 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Access Point</span>
+                            <span class="text-[10px] text-slate-500">กระจาย Wi-Fi สู่ Smart Device</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topology Explanation Panel (5 Cols) -->
+            <div class="lg:col-span-5">
+                <div id="topo-info-card" class="bg-gradient-to-br from-slate-900 to-tech-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-tech-800/60 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div id="topo-icon-box" class="w-12 h-12 rounded-2xl bg-tech-500/20 border border-tech-400/30 flex items-center justify-center text-tech-300 text-2xl">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <div>
+                            <span id="topo-badge" class="text-xs font-semibold text-mint-400 uppercase tracking-wider">Layer 3 • Network Layer</span>
+                            <h3 id="topo-title" class="text-xl sm:text-2xl font-bold text-white">Router (เราเตอร์)</h3>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 font-sarabun text-slate-200 text-sm sm:text-base leading-relaxed">
+                        <p id="topo-desc">
+                            ทำหน้าที่เป็นประตูเชื่อมต่อ (Gateway) ระหว่างเครือข่ายอินเทอร์เน็ตภายนอกกับเครือข่ายภายในบ้าน โดยแจกจ่ายหมายเลข Private IP (ผ่านระบบ DHCP) ให้กับอุปกรณ์ต่างๆ และเลือกเส้นทางที่ดีที่สุดในการรับส่งข้อมูล
+                        </p>
+                        
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="font-sans text-xs font-semibold text-tech-300 uppercase mb-1">
+                                <i class="fa-solid fa-arrow-right-arrow-left mr-1.5"></i>การเดินทางของข้อมูลในขั้นตอนนี้
+                            </div>
+                            <p id="topo-flow" class="text-xs sm:text-sm text-slate-300">
+                                รับข้อมูลที่ผ่านการกรองจาก Firewall แล้วส่งต่อไปยัง Switch (สำหรับสาย LAN) หรือ Access Point (สำหรับอุปกรณ์ไร้สาย) ตามหมายเลข IP ปลายทาง
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Node Selector Pills -->
+                    <div class="mt-6 pt-5 border-t border-white/10">
+                        <span class="text-xs text-slate-400 block mb-2.5">เลือกดูจุดอื่นอย่างรวดเร็ว:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="selectNode('internet')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">1. Internet</button>
+                            <button onclick="selectNode('modem')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">2. Modem</button>
+                            <button onclick="selectNode('firewall')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">3. Firewall</button>
+                            <button onclick="selectNode('router')" class="px-2.5 py-1 rounded-lg bg-tech-500/40 hover:bg-tech-500/60 text-xs transition">4. Router</button>
+                            <button onclick="selectNode('switch')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">5. Switch</button>
+                            <button onclick="selectNode('pc')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">6. PC/NIC</button>
+                            <button onclick="selectNode('ap')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs transition">7. Access Point</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Interactive Mini Quiz Section -->
+    <section id="quiz" class="py-16 lg:py-24 bg-slate-100/80 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-mint-600 dark:text-mint-400 font-semibold text-sm tracking-wider uppercase">Knowledge Check</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">แบบทดสอบความเข้าใจ (5 ข้อ)</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2 font-sarabun">ทดสอบความรู้เรื่องหน้าที่และการเลือกใช้อุปกรณ์เครือข่าย พร้อมเฉลยเหตุผลทันที</p>
+            </div>
+
+            <!-- Quiz Card Container -->
+            <div id="quiz-container" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 dark:border-slate-800">
+                <!-- Progress Bar -->
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+                    <span id="quiz-progress-text">คำถามข้อที่ 1 จาก 5</span>
+                    <span id="quiz-score-badge" class="text-tech-600 dark:text-tech-400">คะแนน: 0</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-6">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-tech-500 to-mint-500 transition-all duration-300" style="width: 20%"></div>
+                </div>
+
+                <!-- Question Text -->
+                <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-6 leading-snug">
+                    <!-- Question injected via JS -->
+                </h3>
+
+                <!-- Options Container -->
+                <div id="quiz-options" class="space-y-3">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Immediate Explanation Box -->
+                <div id="quiz-explanation" class="hidden mt-6 p-4 rounded-2xl border text-sm font-sarabun leading-relaxed">
+                    <!-- Explanation injected via JS -->
+                </div>
+
+                <!-- Next Question Button -->
+                <div class="mt-6 flex justify-end">
+                    <button id="quiz-next-btn" class="hidden px-6 py-2.5 rounded-xl bg-tech-600 hover:bg-tech-700 text-white font-medium text-sm transition flex items-center gap-2">
+                        <span>ข้อถัดไป</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result Screen (Hidden initially) -->
+            <div id="quiz-result" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200 dark:border-slate-800 text-center">
+                <div id="result-icon-wrapper" class="w-20 h-20 rounded-full bg-mint-100 dark:bg-mint-950 text-mint-600 dark:text-mint-400 flex items-center justify-center text-4xl mx-auto mb-5">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">สรุปผลคะแนนของคุณ</h3>
+                <div class="my-4 text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-tech-600 to-mint-500">
+                    <span id="final-score">0</span> / 5
+                </div>
+                <p id="result-feedback" class="text-slate-600 dark:text-slate-300 font-sarabun max-w-md mx-auto mb-8">
+                    <!-- Feedback text -->
+                </p>
+                <button id="restart-quiz-btn" class="px-7 py-3 rounded-xl bg-tech-600 hover:bg-tech-700 text-white font-medium shadow-lg shadow-tech-500/25 transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>ทำแบบทดสอบอีกครั้ง</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-tech-500 to-mint-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <span class="font-bold text-lg text-white">NetLearn<span class="text-tech-400">.TH</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-sarabun leading-relaxed">
+                        สื่อการเรียนรู้ดิจิทัลเรื่องอุปกรณ์เครือข่ายคอมพิวเตอร์ (Computer Network Devices) ออกแบบมาเพื่อช่วยให้นักเรียน นักศึกษา และผู้สนใจด้านไอทีเข้าใจโครงสร้างระบบเครือข่ายได้ง่ายและเห็นภาพชัดเจนยิ่งขึ้น
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-white mb-3 text-sm uppercase tracking-wider">หัวข้อการเรียนรู้</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#devices" class="hover:text-tech-400 transition">อุปกรณ์เครือข่ายทั้ง 8 ชนิด</a></li>
+                        <li><a href="#comparison" class="hover:text-tech-400 transition">ตารางเปรียบเทียบ Hub vs Switch vs Router</a></li>
+                        <li><a href="#topology" class="hover:text-tech-400 transition">แผนภาพจำลองการเชื่อมต่อเครือข่าย</a></li>
+                        <li><a href="#quiz" class="hover:text-tech-400 transition">แบบทดสอบวัดระดับความรู้</a></li>
+                    </ul>
+                </div>
+
+                <!-- Reference Standards -->
+                <div>
+                    <h4 class="font-semibold text-white mb-3 text-sm uppercase tracking-wider">มาตรฐานอ้างอิงเพิ่มเติม</h4>
+                    <ul class="space-y-2 text-sm text-slate-400 font-sarabun">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-layer-group text-tech-400 mt-1"></i>
+                            <span><strong>ISO/IEC 7498-1:</strong> แบบจำลองอ้างอิง OSI 7 Layers</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-ethernet text-mint-400 mt-1"></i>
+                            <span><strong>IEEE 802.3 & 802.11:</strong> มาตรฐานเครือข่ายแบบมีสาย (Ethernet) และไร้สาย (Wi-Fi)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-book-open text-amber-400 mt-1"></i>
+                            <span>เหมาะสำหรับประกอบการเรียนรายวิชาวิทยาการคำนวณ และระบบเครือข่ายคอมพิวเตอร์เบื้องต้น</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 NetLearn.TH — สื่อการเรียนรู้ด้านเทคโนโลยีสารสนเทศและการสื่อสาร</p>
+                <p>ออกแบบเพื่อการศึกษา (Educational Interactive Web Application)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Device Detail Modal (Hidden by default) -->
+    <div id="device-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
+            <div class="modal-animate relative w-full max-w-2xl transform overflow-hidden rounded-3xl bg-white dark:bg-slate-900 text-left shadow-2xl border border-slate-200 dark:border-slate-800 transition-all">
+                
+                <!-- Modal Header -->
+                <div class="bg-gradient-to-r from-slate-900 via-tech-950 to-slate-900 px-6 py-5 sm:px-8 flex items-center justify-between border-b border-slate-800">
+                    <div class="flex items-center gap-4">
+                        <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-tech-500/20 border border-tech-400/30 flex items-center justify-center text-tech-300 text-2xl">
+                            <!-- Icon -->
+                        </div>
+                        <div>
+                            <span id="modal-layer" class="inline-block px-2.5 py-0.5 rounded-md bg-mint-500/20 text-mint-300 text-xs font-semibold mb-1">
+                                <!-- Layer -->
+                            </span>
+                            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white">
+                                <!-- Device Name -->
+                            </h3>
+                        </div>
+                    </div>
+                    <button id="close-modal-btn" aria-label="ปิดหน้าต่าง" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="px-6 py-6 sm:px-8 space-y-5 max-h-[75vh] overflow-y-auto font-sarabun">
+                    <!-- Main Role -->
+                    <div>
+                        <h4 class="font-sans text-sm font-bold text-tech-600 dark:text-tech-400 uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                            <i class="fa-solid fa-bullseye"></i> หน้าที่หลัก (Primary Function)
+                        </h4>
+                        <p id="modal-role" class="text-slate-700 dark:text-slate-200 text-base leading-relaxed"></p>
+                    </div>
+
+                    <!-- How it works -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                        <h4 class="font-sans text-sm font-bold text-slate-800 dark:text-white mb-1.5 flex items-center gap-2">
+                            <i class="fa-solid fa-gears text-tech-500"></i> หลักการทำงาน (How It Works)
+                        </h4>
+                        <p id="modal-mechanism" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                    </div>
+
+                    <!-- Pros & Cons Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60">
+                            <h4 class="font-sans text-sm font-bold text-emerald-700 dark:text-emerald-400 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check"></i> จุดเด่น (Advantages)
+                            </h4>
+                            <ul id="modal-pros" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60">
+                            <h4 class="font-sans text-sm font-bold text-amber-700 dark:text-amber-400 mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-triangle-exclamation"></i> ข้อจำกัด (Limitations)
+                            </h4>
+                            <ul id="modal-cons" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Real-world Use Case -->
+                    <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <h4 class="font-sans text-sm font-bold text-indigo-600 dark:text-indigo-400 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-laptop-house"></i> ตัวอย่างการใช้งานจริง (Real-World Application)
+                        </h4>
+                        <p id="modal-usage" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base"></p>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 px-6 py-3.5 sm:px-8 flex justify-end border-t border-slate-200 dark:border-slate-800">
+                    <button id="modal-done-btn" class="px-5 py-2 rounded-xl bg-slate-800 dark:bg-tech-600 hover:bg-slate-700 dark:hover:bg-tech-500 text-white text-sm font-medium transition">
+                        ปิดหน้าต่าง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. DATA: ข้อมูลอุปกรณ์เครือข่ายทั้ง 8 ชนิด
+        // ==========================================
+        const networkDevices = [
+            {
+                id: 'router',
+                nameEn: 'Router',
+                nameTh: 'เราเตอร์',
+                category: 'routing',
+                categoryLabel: 'จัดเส้นทางและกระจายสัญญาณ',
+                layer: 'Layer 3 (Network Layer)',
+                icon: 'fa-solid fa-route',
+                colorClass: 'text-tech-600 dark:text-tech-400 bg-tech-500/10 border-tech-500/20',
+                shortDesc: 'เชื่อมต่อเครือข่ายต่างชนิดกัน และคำนวณหาเส้นทางที่ดีที่สุดในการส่งข้อมูลไปยังปลายทางด้วย IP Address',
+                role: 'ทำหน้าที่เป็นตัวกลางเชื่อมต่อเครือข่ายคนละวงเข้าด้วยกัน (เช่น เชื่อมเครือข่ายภายในบ้าน LAN เข้ากับเครือข่ายอินเทอร์เน็ต WAN) และคอยเลือกเส้นทางที่เหมาะสมที่สุดให้แพ็กเก็ตข้อมูลเดินทางไปถึงปลายทาง',
+                mechanism: 'อ่านค่า IP Address ปลายทางที่แนบมากับส่วนหัวของแพ็กเก็ตข้อมูล (IP Packet) แล้วนำไปเทียบกับตารางเส้นทาง (Routing Table) เพื่อตัดสินใจส่งข้อมูลออกไปยังพอร์ตหรือเส้นทางที่เร็วและเสถียรที่สุด นอกจากนี้ยังทำหน้าที่แจก IP ภายใน (DHCP) และแปลง IP (NAT)',
+                pros: [
+                    'สามารถเชื่อมต่อเครือข่ายต่างขนาดและต่างโปรโตคอลเข้าด้วยกันได้',
+                    'เลือกเส้นทางส่งข้อมูลอัตโนมัติ หากเส้นทางหลักล่มสามารถสลับไปเส้นทางสำรองได้',
+                    'ช่วยแบ่งแยก Broadcast Domain ลดความแออัดของข้อมูลในเครือข่าย'
+                ],
+                cons: [
+                    'ราคาสูงกว่าอุปกรณ์พื้นฐานอย่าง Switch หรือ Hub',
+                    'มีการประมวลผลซับซ้อน (อ่าน Layer 3) จึงอาจมีความหน่วงมากกว่า Switch เล็กน้อย',
+                    'การตั้งค่าขั้นสูง (เช่น BGP, OSPF) ต้องอาศัยผู้เชี่ยวชาญ'
+                ],
+                usage: 'ใช้เป็นอุปกรณ์หลักตามบ้านและองค์กรเพื่อเชื่อมต่ออินเทอร์เน็ต หรือใช้ในโครงข่ายของ ISP เพื่อส่งข้อมูลข้ามประเทศ'
+            },
+            {
+                id: 'switch',
+                nameEn: 'Switch',
+                nameTh: 'สวิตช์',
+                category: 'routing',
+                categoryLabel: 'จัดเส้นทางและกระจายสัญญาณ',
+                layer: 'Layer 2 (Data Link Layer)',
+                icon: 'fa-solid fa-network-wired',
+                colorClass: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+                shortDesc: 'เชื่อมต่ออุปกรณ์หลายเครื่องในวง LAN เดียวกัน โดยส่งข้อมูลตรงไปยังผู้รับปลายทางด้วย MAC Address',
+                role: 'ทำหน้าที่เป็นศูนย์กลางการเชื่อมต่อแบบมีสาย (Ethernet) สำหรับคอมพิวเตอร์ เครื่องพิมพ์ และเซิร์ฟเวอร์ภายในวงเครือข่ายท้องถิ่น (LAN) เดียวกันให้สื่อสารกันได้อย่างรวดเร็ว',
+                mechanism: 'เรียนรู้และบันทึกหมายเลข MAC Address ของอุปกรณ์ที่เสียบอยู่ในแต่ละพอร์ตเก็บไว้ในตาราง (MAC Address Table) เมื่อมีเฟรมข้อมูลเข้ามา Switch จะตรวจสอบผู้รับและส่งข้อมูลตรงไปยังพอร์ตนั้นเพียงพอร์ตเดียว (Unicast) ไม่ส่งกวนพอร์ตอื่น',
+                pros: [
+                    'รับส่งข้อมูลได้พร้อมกันหลายคู่สายด้วยความเร็วเต็มแบนด์วิดท์ (Full-Duplex)',
+                    'ลดปัญหาการชนกันของข้อมูล (Collision) ได้อย่างมีประสิทธิภาพ',
+                    'มีความปลอดภัยสูงกว่า Hub เพราะไม่กระจายข้อมูลไปทุกพอร์ต'
+                ],
+                cons: [
+                    'ไม่สามารถเชื่อมต่อข้ามวงเครือข่ายหรือออกอินเทอร์เน็ตได้ด้วยตัวเอง (ต้องพึ่ง Router)',
+                    'รุ่นที่บริหารจัดการได้ (Managed Switch) มีราคาสูงและตั้งค่าซับซ้อน'
+                ],
+                usage: 'ใช้ในห้องปฏิบัติการคอมพิวเตอร์ สำนักงาน อาคารเรียน และศูนย์ข้อมูล (Data Center) เพื่อเชื่อมเครื่องลูกข่ายจำนวนมาก'
+            },
+            {
+                id: 'hub',
+                nameEn: 'Hub',
+                nameTh: 'ฮับ',
+                category: 'basic',
+                categoryLabel: 'อุปกรณ์เชื่อมต่อพื้นฐาน',
+                layer: 'Layer 1 (Physical Layer)',
+                icon: 'fa-solid fa-share-nodes',
+                colorClass: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
+                shortDesc: 'อุปกรณ์กระจายสัญญาณยุคแรก ทำหน้าที่ทวนและส่งข้อมูลไปยังทุกพอร์ตที่เชื่อมต่ออยู่ (Broadcast)',
+                role: 'ทำหน้าที่เป็นจุดรวมสายสัญญาณเพื่อเชื่อมต่อคอมพิวเตอร์หลายเครื่องเข้าเป็นเครือข่ายเดียวกันอย่างง่ายที่สุด โดยไม่มีการประมวลผลหรือกลั่นกรองข้อมูลใดๆ',
+                mechanism: 'ทำงานในระดับสัญญาณไฟฟ้า เมื่อมีสัญญาณข้อมูลวิ่งเข้ามาทางพอร์ตใดพอร์ตหนึ่ง Hub จะทำการคัดลอกสัญญาณนั้นแล้วส่งกระจายออกไปทาง "ทุกพอร์ตที่เหลือ" (Broadcast) ทำให้ทุกเครื่องได้รับข้อมูลเหมือนกันหมด แต่จะมีเพียงเครื่องที่ตรงกับผู้รับเท่านั้นที่เก็บข้อมูลไว้',
+                pros: [
+                    'โครงสร้างไม่ซับซ้อน ราคาถูกมาก และไม่ต้องตั้งค่าใดๆ (Plug & Play)',
+                    'ช่วยทวนสัญญาณไฟฟ้าในระยะสั้นๆ ได้'
+                ],
+                cons: [
+                    'เกิดการชนกันของข้อมูล (Data Collision) บ่อยครั้ง เมื่อมีเครื่องส่งข้อมูลพร้อมกัน',
+                    'ความเร็วลดลงตามจำนวนเครื่องที่เชื่อมต่อ (แชร์แบนด์วิดท์ร่วมกัน)',
+                    'ไม่ปลอดภัย เพราะเครื่องอื่นในวงสามารถดักฟังแพ็กเก็ต (Packet Sniffing) ได้ง่าย'
+                ],
+                usage: 'ปัจจุบันเลิกผลิตและเลิกใช้งานในระบบเครือข่ายทั่วไปแล้ว โดยถูกแทนที่ด้วย Switch ซึ่งราคาใกล้เคียงกันแต่ประสิทธิภาพเหนือกว่ามาก'
+            },
+            {
+                id: 'access-point',
+                nameEn: 'Access Point (AP)',
+                nameTh: 'แอคเซสพอยต์',
+                category: 'security',
+                categoryLabel: 'ความปลอดภัยและไร้สาย',
+                layer: 'Layer 2 (Data Link Layer)',
+                icon: 'fa-solid fa-wifi',
+                colorClass: 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/20',
+                shortDesc: 'แปลงสัญญาณจากสาย LAN เป็นคลื่นวิทยุ (Wi-Fi) เพื่อให้อุปกรณ์ไร้สายเชื่อมต่อเข้าสู่เครือข่ายได้',
+                role: 'ทำหน้าที่เป็นสะพานเชื่อมต่อระหว่างระบบเครือข่ายแบบมีสาย (Wired LAN) กับอุปกรณ์พกพาแบบไร้สาย (Wireless Clients) เช่น สมาร์ทโฟน แท็บเล็ต และโน้ตบุ๊ก',
+                mechanism: 'รับข้อมูลผ่านสาย LAN (มักรองรับการจ่ายไฟผ่านสายแลน หรือ PoE) แล้วแปลงเป็นคลื่นวิทยุตามมาตรฐาน IEEE 802.11 (เช่น Wi-Fi 5, Wi-Fi 6, Wi-Fi 7) กระจายสัญญาณภายใต้ชื่อเครือข่าย (SSID) พร้อมเข้ารหัสความปลอดภัยเช่น WPA2/WPA3',
+                pros: [
+                    'เพิ่มความคล่องตัวในการใช้งาน ไม่ต้องเดินสาย LAN ไปยังทุกโต๊ะทำงาน',
+                    'รองรับผู้ใช้งานพร้อมกันได้จำนวนมากในพื้นที่กว้าง (เช่น หอประชุม ห้างสรรพสินค้า)',
+                    'สามารถติดตั้งหลายตัวเพื่อทำระบบ Roaming เดินข้ามจุดได้โดยเน็ตไม่หลุด'
+                ],
+                cons: [
+                    'ความเสถียรและความเร็วอาจถูกรบกวนจากสิ่งกีดขวาง (กำแพงหนา) หรือคลื่นความถี่ใกล้เคียง',
+                    'มีความเสี่ยงด้านความปลอดภัยหากตั้งรหัสผ่าน Wi-Fi ไม่รัดกุม'
+                ],
+                usage: 'ติดตั้งบนเพดานอาคารสำนักงาน โรงเรียน โรงแรม ร้านกาแฟ และสนามบิน เพื่อให้บริการ Wi-Fi สาธารณะและภายในองค์กร'
+            },
+            {
+                id: 'modem',
+                nameEn: 'Modem',
+                nameTh: 'โมเด็ม',
+                category: 'basic',
+                categoryLabel: 'อุปกรณ์เชื่อมต่อพื้นฐาน',
+                layer: 'Layer 1 / Layer 2',
+                icon: 'fa-solid fa-tower-broadcast',
+                colorClass: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+                shortDesc: 'แปลงสัญญาณระหว่างคอมพิวเตอร์และสายส่งของผู้ให้บริการ (ISP) เพื่อเชื่อมต่อเข้าสู่โลกอินเทอร์เน็ต',
+                role: 'ทำหน้าที่เป็นตัวกลางแปลงรูปแบบสัญญาณระหว่างระบบเครือข่ายในบ้านกับโครงข่ายภายนอกของผู้ให้บริการอินเทอร์เน็ต (ISP) เพื่อให้สามารถรับส่งข้อมูลผ่านสายโทรศัพท์ สายเคเบิล หรือสายใยแก้วนำแสงได้',
+                mechanism: 'ชื่อย่อมาจาก Modulator-Demodulator โดยฝั่งส่งจะทำหน้าที่ Modulate (แปลงสัญญาณดิจิทัลจากคอมพิวเตอร์ให้เป็นสัญญาณคลื่นอนาล็อกหรือแสงเพื่อส่งไปตามสายสื่อสาร) และฝั่งรับจะทำหน้าที่ Demodulate (แปลงสัญญาณที่รับกลับมาเป็นดิจิทัลให้คอมพิวเตอร์เข้าใจ)',
+                pros: [
+                    'เป็นประตูบานแรกที่ขาดไม่ได้สำหรับการเชื่อมต่ออินเทอร์เน็ตความเร็วสูงจาก ISP',
+                    'ปัจจุบันมักรวมความสามารถของ Router และ Wi-Fi ไว้ในเครื่องเดียว (All-in-One ONU/Router)'
+                ],
+                cons: [
+                    'ต้องเลือกประเภทให้ตรงกับเทคโนโลยีของสายส่ง (เช่น ADSL, Cable, หรือ Fiber Optic ONT)',
+                    'หากตัวโมเด็มขัดข้อง อุปกรณ์ทั้งหมดในบ้านจะไม่สามารถออกอินเทอร์เน็ตได้'
+                ],
+                usage: 'ติดตั้งเป็นอุปกรณ์ตัวแรกที่รับสายสัญญาณอินเทอร์เน็ตจากภายนอกอาคารเข้าสู่บ้านหรือสำนักงาน'
+            },
+            {
+                id: 'firewall',
+                nameEn: 'Firewall',
+                nameTh: 'ไฟร์วอลล์',
+                category: 'security',
+                categoryLabel: 'ความปลอดภัยและไร้สาย',
+                layer: 'Layer 3 - 7 (Network to Application)',
+                icon: 'fa-solid fa-shield-halved',
+                colorClass: 'text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20',
+                shortDesc: 'ด่านตรวจความปลอดภัย คอยควบคุมและคัดกรองการรับส่งข้อมูลเพื่อป้องกันการบุกรุกจากภัยคุกคามไซเบอร์',
+                role: 'ทำหน้าที่เสมือนกำแพงป้องกันและยามเฝ้าประตูเครือข่าย คอยตรวจสอบทราฟฟิกข้อมูลที่วิ่งเข้าและออกจากเครือข่าย เพื่ออนุญาตเฉพาะข้อมูลที่ปลอดภัยและบล็อกการโจมตีจากแฮกเกอร์หรือมัลแวร์',
+                mechanism: 'ตรวจสอบแพ็กเก็ตข้อมูลเทียบกับกฎความปลอดภัย (Security Rules / ACL) ที่ตั้งไว้ เช่น ตรวจสอบ IP ต้นทาง-ปลายทาง หมายเลขพอร์ต (Port) สถานะการเชื่อมต่อ (Stateful Inspection) ไปจนถึงการวิเคราะห์เนื้อหาระดับแอปพลิเคชัน (Next-Gen Firewall)',
+                pros: [
+                    'ป้องกันการเข้าถึงโดยไม่ได้รับอนุญาตและการโจมตีทางไซเบอร์ได้อย่างมีประสิทธิภาพ',
+                    'สามารถควบคุมสิทธิ์การใช้งานเว็บไซต์หรือแอปพลิเคชันของพนักงานในองค์กรได้',
+                    'รองรับการสร้างอุโมงค์เชื่อมต่อที่ปลอดภัยจากระยะไกล (VPN)'
+                ],
+                cons: [
+                    'อุปกรณ์ Hardware Firewall ระดับองค์กรมีราคาสูงและมีค่าลิขสิทธิ์รายปี',
+                    'หากตั้งค่ากฎเข้มงวดเกินไปอาจเผลอบล็อกการทำงานของระบบปกติได้'
+                ],
+                usage: 'ติดตั้งกั้นระหว่างเครือข่ายภายในองค์กรกับอินเทอร์เน็ตภายนอก เพื่อปกป้องข้อมูลสำคัญของบริษัท ธนาคาร และหน่วยงานรัฐ'
+            },
+            {
+                id: 'repeater',
+                nameEn: 'Repeater',
+                nameTh: 'รีพีตเตอร์',
+                category: 'basic',
+                categoryLabel: 'อุปกรณ์เชื่อมต่อพื้นฐาน',
+                layer: 'Layer 1 (Physical Layer)',
+                icon: 'fa-solid fa-signal',
+                colorClass: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+                shortDesc: 'ทวนสัญญาณและสร้างสัญญาณใหม่ให้เข้มข้นขึ้น เพื่อขยายระยะทางในการส่งข้อมูลให้ไกลกว่าขีดจำกัดของสาย',
+                role: 'ทำหน้าที่แก้ไขปัญหาสัญญาณอ่อนกำลังลง (Attenuation) เมื่อต้องส่งข้อมูลไปในระยะทางไกลๆ โดยรับสัญญาณที่อ่อนแรงมาฟื้นฟูให้กลับมามีความเข้มเท่าเดิมแล้วส่งต่อไป',
+                mechanism: 'รับสัญญาณไฟฟ้าหรือคลื่นวิทยุที่เริ่มเสื่อมสภาพเข้ามา จากนั้นทำการกรองสัญญาณรบกวนออกแล้วสร้างรูปแบบสัญญาณดิจิทัลขึ้นมาใหม่ (Regenerate) ไม่ใช่แค่การขยายเสียงรบกวนตามไปด้วย ทำให้ส่งต่อไปได้อีกช่วงระยะทางหนึ่ง',
+                pros: [
+                    'ขยายระยะทางการเชื่อมต่อเครือข่ายได้โดยไม่ต้องเดินระบบใหม่ทั้งหมด',
+                    'ทำงานรวดเร็วมากเพราะไม่ต้องตรวจสอบข้อมูลระดับ Layer บนๆ',
+                    'ในรูปแบบ Wi-Fi Repeater ช่วยแก้ปัญหาจุดอับสัญญาณในบ้านได้ง่าย'
+                ],
+                cons: [
+                    'ไม่สามารถกรองหรือจัดการความแออัดของข้อมูลได้',
+                    'หากใช้ Wi-Fi Repeater แบบไร้สายล้วน ความเร็วอินเทอร์เน็ตมักลดลงประมาณครึ่งหนึ่งเพราะต้องรับและส่งในช่องสัญญาณเดียวกัน'
+                ],
+                usage: 'ใช้ในการเดินสาย LAN ระยะไกลเกิน 100 เมตร หรือใช้ขยายสัญญาณ Wi-Fi ไปยังชั้นบนของบ้านที่มีผนังกั้นหนา'
+            },
+            {
+                id: 'nic',
+                nameEn: 'Network Interface Card (NIC)',
+                nameTh: 'การ์ดแลน / แผงวงจรเชื่อมต่อเครือข่าย',
+                category: 'basic',
+                categoryLabel: 'อุปกรณ์เชื่อมต่อพื้นฐาน',
+                layer: 'Layer 1 / Layer 2',
+                icon: 'fa-solid fa-microchip',
+                colorClass: 'text-slate-600 dark:text-slate-300 bg-slate-500/10 border-slate-500/20',
+                shortDesc: 'ฮาร์ดแวร์ที่ติดตั้งในคอมพิวเตอร์หรืออุปกรณ์ต่างๆ เพื่อให้สามารถเชื่อมต่อและรับส่งข้อมูลบนเครือข่ายได้',
+                role: 'ทำหน้าที่เป็นจุดเชื่อมต่อทางกายภาพระหว่างเครื่องคอมพิวเตอร์กับสื่อกลางนำสัญญาณ (เช่น สาย LAN หรือคลื่น Wi-Fi) หากไม่มีอุปกรณ์นี้ เครื่องคอมพิวเตอร์จะไม่สามารถสื่อสารกับเครือข่ายได้เลย',
+                mechanism: 'แปลงข้อมูลแบบขนาน (Parallel) ภายในบัสของคอมพิวเตอร์ให้เป็นข้อมูลแบบอนุกรม (Serial) เพื่อส่งออกไปตามสายเครือข่าย โดยการ์ดแต่ละใบจะมีหมายเลขประจำตัวที่ไม่ซ้ำกันทั่วโลกฝังมาจากโรงงานเรียกว่า MAC Address (ขนาด 48 บิต)',
+                pros: [
+                    'ปัจจุบันมักติดตั้งรวมมาบนเมนบอร์ด (On-board) ของคอมพิวเตอร์และสมาร์ทโฟนทุกเครื่อง',
+                    'สามารถอัปเกรดเพิ่มการ์ดแยกเพื่อรองรับความเร็วสูงระดับ 2.5Gbps - 10Gbps ได้'
+                ],
+                cons: [
+                    'การ์ดแต่ละชนิดรองรับสื่อกลางเฉพาะทาง (เช่น การ์ด LAN ใช้กับ Wi-Fi ไม่ได้ ต้องใช้ Wireless NIC)'
+                ],
+                usage: 'ติดตั้งอยู่ภายในเครื่องพีซี โน้ตบุ๊ก เซิร์ฟเวอร์ สมาร์ทโฟน และอุปกรณ์ IoT ทุกชนิดที่เชื่อมต่ออินเทอร์เน็ต'
+            }
+        ];
+
+        // ==========================================
+        // 2. DATA: ข้อมูลแผนภาพจำลอง (Topology Nodes)
+        // ==========================================
+        const topologyData = {
+            internet: {
+                badge: 'External Network • WAN',
+                title: 'Internet (เครือข่ายอินเทอร์เน็ต)',
+                icon: 'fa-solid fa-cloud',
+                desc: 'เครือข่ายสาธารณะขนาดใหญ่ที่เชื่อมโยงเครือข่ายย่อยทั่วโลกเข้าด้วยกัน ให้บริการโดยผู้ให้บริการอินเทอร์เน็ต (ISP) ผ่านโครงข่ายสายใยแก้วนำแสง (Fiber Optic) หรือโครงข่ายไร้สาย',
+                flow: 'ส่งข้อมูลเว็บไซต์ วิดีโอ หรือบริการคลาวด์จากเซิร์ฟเวอร์ทั่วโลกเดินทางผ่านสายสื่อสารของผู้ให้บริการมาหยุดที่หน้าบ้านหรืออาคารของคุณ'
+            },
+            modem: {
+                badge: 'Layer 1 / Layer 2 • Signal Conversion',
+                title: 'Modem / ONT (โมเด็ม)',
+                icon: 'fa-solid fa-tower-broadcast',
+                desc: 'อุปกรณ์รับสัญญาณด่านแรกจากผู้ให้บริการ (ISP) ทำหน้าที่แปลงสัญญาณแสงหรืออนาล็อกที่เดินทางมาตามสายภายนอก ให้กลายเป็นสัญญาณดิจิทัลที่อุปกรณ์เครือข่ายภายในเข้าใจได้',
+                flow: 'รับสัญญาณแสงจากสาย Fiber Optic ภายนอก แปลงเป็นสัญญาณไฟฟ้าดิจิทัล แล้วส่งต่อผ่านสาย Ethernet ไปยัง Firewall'
+            },
+            firewall: {
+                badge: 'Layer 3 - 7 • Network Security',
+                title: 'Firewall (ไฟร์วอลล์)',
+                icon: 'fa-solid fa-shield-halved',
+                desc: 'ทำหน้าที่เป็นปราการด่านสำคัญ คอยตรวจสอบแพ็กเก็ตข้อมูลทุกชิ้นที่วิ่งเข้าและออก เพื่อป้องกันแฮกเกอร์ ไวรัส และการโจมตีจากภายนอกไม่ให้หลุดเข้ามาในระบบภายใน',
+                flow: 'ตรวจสอบความปลอดภัยของข้อมูลที่มาจาก Modem หากปลอดภัยและตรงตามเงื่อนไขที่อนุญาต จะส่งต่อให้ Router จัดการเส้นทาง'
+            },
+            router: {
+                badge: 'Layer 3 • Network Layer',
+                title: 'Router (เราเตอร์)',
+                icon: 'fa-solid fa-route',
+                desc: 'ทำหน้าที่เป็นประตูเชื่อมต่อ (Gateway) ระหว่างเครือข่ายอินเทอร์เน็ตภายนอกกับเครือข่ายภายในบ้าน โดยแจกจ่ายหมายเลข Private IP (ผ่านระบบ DHCP) ให้กับอุปกรณ์ต่างๆ และเลือกเส้นทางที่ดีที่สุดในการรับส่งข้อมูล',
+                flow: 'รับข้อมูลที่ผ่านการกรองจาก Firewall แล้วส่งต่อไปยัง Switch (สำหรับสาย LAN) หรือ Access Point (สำหรับอุปกรณ์ไร้สาย) ตามหมายเลข IP ปลายทาง'
+            },
+            switch: {
+                badge: 'Layer 2 • Data Link Layer',
+                title: 'Switch (สวิตช์)',
+                icon: 'fa-solid fa-network-wired',
+                desc: 'ทำหน้าที่ขยายพอร์ตเชื่อมต่อแบบมีสายภายในวง LAN เดียวกัน โดยอ่านค่า MAC Address ของอุปกรณ์แต่ละตัว แล้วส่งข้อมูลตรงไปยังช่องพอร์ตของเครื่องปลายทางอย่างแม่นยำและรวดเร็ว',
+                flow: 'รับข้อมูลมาจาก Router แล้วส่งตรงไปยังสาย LAN ของเครื่อง PC ที่ร้องขอข้อมูล หรือส่งต่อไปยัง Access Point เพื่อกระจายสัญญาณไร้สาย'
+            },
+            pc: {
+                badge: 'Layer 1 / Layer 2 • End Device',
+                title: 'คอมพิวเตอร์ PC (เชื่อมต่อผ่าน NIC)',
+                icon: 'fa-solid fa-desktop',
+                desc: 'เครื่องผู้ใช้งานปลายทางที่เชื่อมต่อผ่านสาย LAN เข้ากับพอร์ตการ์ดเครือข่าย (NIC) บนตัวเครื่อง ทำให้ได้รับความเร็วอินเทอร์เน็ตที่เต็มประสิทธิภาพ เสถียร และมีความหน่วง (Latency) ต่ำที่สุด',
+                flow: 'การ์ดแลน (NIC) รับสัญญาณไฟฟ้าจากสาย LAN ที่ต่อมาจาก Switch แล้วแปลงเป็นข้อมูลดิจิทัลแสดงผลบนหน้าจอคอมพิวเตอร์'
+            },
+            ap: {
+                badge: 'Layer 2 • Wireless Connectivity',
+                title: 'Access Point (แอคเซสพอยต์)',
+                icon: 'fa-solid fa-wifi',
+                desc: 'อุปกรณ์กระจายสัญญาณไร้สาย ทำหน้าที่แปลงข้อมูลที่วิ่งมาตามสาย LAN ให้กลายเป็นคลื่นวิทยุ Wi-Fi เพื่อให้อุปกรณ์พกพาอย่างสมาร์ทโฟน แท็บเล็ต และโน้ตบุ๊กเชื่อมต่อเครือข่ายได้โดยไม่ต้องใช้สาย',
+                flow: 'รับข้อมูลผ่านสาย LAN จาก Switch/Router แล้วส่งกระจายออกไปในอากาศเป็นคลื่น Wi-Fi ไปยังสมาร์ทโฟนและอุปกรณ์ไร้สายต่างๆ'
+            }
+        };
+
+        // ==========================================
+        // 3. DATA: แบบทดสอบ 5 ข้อ (Interactive Quiz)
+        // ==========================================
+        const quizQuestions = [
+            {
+                question: '1. อุปกรณ์ใดทำงานในระดับ Layer 3 (Network Layer) และทำหน้าที่หาเส้นทางที่ดีที่สุดในการส่งข้อมูลข้ามเครือข่ายต่างวงกัน?',
+                options: [
+                    'Hub (ฮับ)',
+                    'Switch (สวิตช์)',
+                    'Router (เราเตอร์)',
+                    'Repeater (รีพีตเตอร์)'
+                ],
+                correctIndex: 2,
+                explanation: 'ถูกต้อง! Router ทำงานในระดับ Layer 3 (Network Layer) โดยใช้หมายเลข IP Address และตาราง Routing Table เพื่อหาเส้นทางส่งข้อมูลข้ามเครือข่าย'
+            },
+            {
+                question: '2. ข้อใดคือความแตกต่างที่สำคัญที่สุดระหว่าง Switch และ Hub ในการส่งข้อมูลภายในวง LAN?',
+                options: [
+                    'Switch ส่งข้อมูลเฉพาะไปยังพอร์ตปลายทางด้วย MAC Address ส่วน Hub ส่งกระจายไปทุกพอร์ต',
+                    'Hub ทำงานเร็วกว่า Switch เพราะไม่ต้องตรวจสอบ Address ใดๆ',
+                    'Switch ใช้ IP Address ส่วน Hub ใช้ MAC Address',
+                    'Switch ใช้เชื่อมต่อไร้สายเท่านั้น ส่วน Hub ใช้เชื่อมต่อแบบมีสาย'
+                ],
+                correctIndex: 0,
+                explanation: 'Switch ทำงานใน Layer 2 จึงจดจำ MAC Address ของแต่ละพอร์ตและส่งข้อมูลตรงถึงผู้รับ (Unicast) ช่วยลดการชนกันของข้อมูล ต่างจาก Hub ที่ส่งกระจายไปทุกพอร์ต (Broadcast)'
+            },
+            {
+                question: '3. หากต้องการเดินสาย LAN เชื่อมต่ออาคารที่อยู่ห่างกันเกินระยะมาตรฐาน 100 เมตร เพื่อไม่ให้สัญญาณอ่อนกำลังลง ควรนำอุปกรณ์ใดมาคั่นกลาง?',
+                options: [
+                    'Firewall',
+                    'Repeater หรือ Switch',
+                    'Modem',
+                    'Network Interface Card (NIC)'
+                ],
+                correctIndex: 1,
+                explanation: 'Repeater (ทำงานใน Layer 1) มีหน้าที่หลักในการทวนและสร้างสัญญาณไฟฟ้าขึ้นมาใหม่เพื่อขยายระยะทางของสัญญาณ (หรือสามารถใช้ Switch ซึ่งมีคุณสมบัติทวนสัญญาณในตัวได้เช่นกัน)'
+            },
+            {
+                question: '4. อุปกรณ์ใดทำหน้าที่แปลงสัญญาณดิจิทัลจากคอมพิวเตอร์ให้เป็นสัญญาณอนาล็อกหรือแสง เพื่อส่งผ่านสายสื่อสารของผู้ให้บริการอินเทอร์เน็ต (ISP)?',
+                options: [
+                    'Access Point',
+                    'Modem',
+                    'Switch',
+                    'Hub'
+                ],
+                correctIndex: 1,
+                explanation: 'Modem (Modulator-Demodulator) ทำหน้าที่แปลงสัญญาณไป-กลับระหว่างรูปแบบดิจิทัลของคอมพิวเตอร์กับรูปแบบสัญญาณที่ส่งผ่านสายของผู้ให้บริการอินเทอร์เน็ต'
+            },
+            {
+                question: '5. องค์กรแห่งหนึ่งต้องการป้องกันการบุกรุกจากแฮกเกอร์ภายนอก และต้องการบล็อกไม่ให้พนักงานเข้าถึงเว็บไซต์ที่ไม่ปลอดภัย ควรติดตั้งอุปกรณ์ใดเป็นด่านหน้า?',
+                options: [
+                    'Repeater',
+                    'Hub',
+                    'Access Point',
+                    'Firewall'
+                ],
+                correctIndex: 3,
+                explanation: 'Firewall ทำหน้าที่ตรวจสอบและควบคุมการรับส่งข้อมูล (Traffic) ตามกฎความปลอดภัยที่กำหนด เพื่อป้องกันภัยคุกคามและการเข้าถึงโดยไม่ได้รับอนุญาต'
+            }
+        ];
+
+        // ==========================================
+        // 4. LOGIC: Theme Toggle & Mobile Menu
+        // ==========================================
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        // Check system preference or saved theme
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeIcon.className = isDark ? 'fa-solid fa-sun text-base' : 'fa-solid fa-moon text-base';
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // 5. LOGIC: Device Catalog Render, Filter & Search
+        // ==========================================
+        const devicesGrid = document.getElementById('devices-grid');
+        const emptyState = document.getElementById('empty-state');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+        const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+
+        function renderDevices() {
+            const filtered = networkDevices.filter(device => {
+                const matchesCat = currentCategory === 'all' || device.category === currentCategory;
+                const query = currentSearchQuery.toLowerCase().trim();
+                const matchesSearch = !query || 
+                    device.nameEn.toLowerCase().includes(query) ||
+                    device.nameTh.toLowerCase().includes(query) ||
+                    device.layer.toLowerCase().includes(query) ||
+                    device.shortDesc.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            devicesGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                devicesGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            devicesGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(device => {
+                const card = document.createElement('div');
+                card.className = 'group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-tech-400 dark:hover:border-tech-600 transition-all duration-300 flex flex-col justify-between cursor-pointer transform hover:-translate-y-1';
+                card.onclick = () => openDeviceModal(device);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl border flex items-center justify-center text-xl ${device.colorClass} group-hover:scale-110 transition-transform">
+                                <i class="${device.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">
+                                ${device.layer.split(' ')[0]} ${device.layer.split(' ')[1]}
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-tech-600 dark:group-hover:text-tech-400 transition">
+                            ${device.nameEn}
+                        </h3>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">${device.nameTh}</p>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 font-sarabun leading-relaxed line-clamp-3">
+                            ${device.shortDesc}
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-tech-600 dark:text-tech-400">
+                        <span>ดูหลักการทำงานเชิงลึก</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                `;
+                devicesGrid.appendChild(card);
+            });
+        }
+
+        // Category Filter Click
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-tech-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                });
+                btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                btn.classList.add('bg-tech-600', 'text-white', 'shadow-sm');
+
+                currentCategory = btn.dataset.filter;
+                renderDevices();
+            });
+        });
+
+        // Search Input Event
+        searchInput.addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !currentSearchQuery);
+            renderDevices();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderDevices();
+        });
+
+        resetFilterBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            filterBtns[0].click();
+        });
+
+        // ==========================================
+        // 6. LOGIC: Device Detail Modal
+        // ==========================================
+        const modal = document.getElementById('device-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalDoneBtn = document.getElementById('modal-done-btn');
+
+        function openDeviceModal(device) {
+            document.getElementById('modal-icon').innerHTML = `<i class="${device.icon}"></i>`;
+            document.getElementById('modal-layer').textContent = device.layer;
+            document.getElementById('modal-title').textContent = `${device.nameEn} (${device.nameTh})`;
+            document.getElementById('modal-role').textContent = device.role;
+            document.getElementById('modal-mechanism').textContent = device.mechanism;
+            document.getElementById('modal-usage').textContent = device.usage;
+
+            const prosList = document.getElementById('modal-pros');
+            prosList.innerHTML = device.pros.map(item => `<li>${item}</li>`).join('');
+
+            const consList = document.getElementById('modal-cons');
+            consList.innerHTML = device.cons.map(item => `<li>${item}</li>`).join('');
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDeviceModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeDeviceModal);
+        modalDoneBtn.addEventListener('click', closeDeviceModal);
+        modalBackdrop.addEventListener('click', closeDeviceModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeDeviceModal();
+            }
+        });
+
+        // ==========================================
+        // 7. LOGIC: Interactive Topology Diagram
+        // ==========================================
+        function selectNode(nodeKey) {
+            const data = topologyData[nodeKey];
+            if (!data) return;
+
+            // Update active visual styling on nodes
+            document.querySelectorAll('.topo-node').forEach(el => {
+                el.classList.remove('border-tech-500', 'bg-tech-50/70', 'dark:bg-tech-950/60', 'shadow-md');
+                el.classList.add('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-slate-800/80');
+            });
+
+            const activeEl = document.getElementById(`node-${nodeKey}`);
+            if (activeEl) {
+                activeEl.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-slate-800/80');
+                activeEl.classList.add('border-tech-500', 'bg-tech-50/70', 'dark:bg-tech-950/60', 'shadow-md');
+            }
+
+            // Update info card content
+            document.getElementById('topo-badge').textContent = data.badge;
+            document.getElementById('topo-title').textContent = data.title;
+            document.getElementById('topo-icon-box').innerHTML = `<i class="${data.icon}"></i>`;
+            document.getElementById('topo-desc').textContent = data.desc;
+            document.getElementById('topo-flow').textContent = data.flow;
+        }
+
+        // ==========================================
+        // 8. LOGIC: Interactive Mini Quiz
+        // ==========================================
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        const quizContainer = document.getElementById('quiz-container');
+        const quizResult = document.getElementById('quiz-result');
+        const questionEl = document.getElementById('quiz-question');
+        const optionsEl = document.getElementById('quiz-options');
+        const explanationEl = document.getElementById('quiz-explanation');
+        const nextBtn = document.getElementById('quiz-next-btn');
+        const progressText = document.getElementById('quiz-progress-text');
+        const progressBar = document.getElementById('quiz-progress-bar');
+        const scoreBadge = document.getElementById('quiz-score-badge');
+
+        function loadQuestion() {
+            hasAnswered = false;
+            const q = quizQuestions[currentQuestionIdx];
+
+            progressText.textContent = `คำถามข้อที่ ${currentQuestionIdx + 1} จาก ${quizQuestions.length}`;
+            progressBar.style.width = `${((currentQuestionIdx + 1) / quizQuestions.length) * 100}%`;
+            scoreBadge.textContent = `คะแนน: ${score}`;
+
+            questionEl.textContent = q.question;
+            explanationEl.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsEl.innerHTML = '';
+
+            const letters = ['ก', 'ข', 'ค', 'ง'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-tech-400 dark:hover:border-tech-500 bg-slate-50/50 dark:bg-slate-800/50 transition flex items-center gap-3.5 group';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center font-bold text-sm text-slate-700 dark:text-slate-200 group-hover:bg-tech-500 group-hover:text-white group-hover:border-tech-500 transition shrink-0">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-sarabun text-slate-800 dark:text-slate-100">${optText}</span>
+                `;
+                btn.onclick = () => selectAnswer(idx, btn);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIdx, selectedBtn) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const q = quizQuestions[currentQuestionIdx];
+            const isCorrect = selectedIdx === q.correctIndex;
+            const allButtons = optionsEl.querySelectorAll('.quiz-opt-btn');
+
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-tech-400', 'dark:hover:border-tech-500');
+
+                if (idx === q.correctIndex) {
+                    btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50/50');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50');
+                    btn.querySelector('span:first-child').classList.add('!bg-emerald-500', '!text-white', '!border-emerald-500');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50/50');
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/50');
+                    btn.querySelector('span:first-child').classList.add('!bg-rose-500', '!text-white', '!border-rose-500');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                scoreBadge.textContent = `คะแนน: ${score}`;
+                explanationEl.className = 'mt-6 p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm font-sarabun leading-relaxed';
+                explanationEl.innerHTML = `<strong class="font-sans block mb-1 text-emerald-700 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1.5"></i>ยอดเยี่ยม! คำตอบถูกต้อง</strong>${q.explanation}`;
+            } else {
+                explanationEl.className = 'mt-6 p-4 rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 text-sm font-sarabun leading-relaxed';
+                explanationEl.innerHTML = `<strong class="font-sans block mb-1 text-rose-700 dark:text-rose-400"><i class="fa-solid fa-circle-xmark mr-1.5"></i>ยังไม่ถูกต้อง</strong>${q.explanation}`;
+            }
+
+            explanationEl.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = currentQuestionIdx === quizQuestions.length - 1 ? 'ดูผลคะแนนรวม' : 'ข้อถัดไป';
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        });
+
+        function showQuizResult() {
+            quizContainer.classList.add('hidden');
+            quizResult.classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+
+            const feedbackEl = document.getElementById('result-feedback');
+            const iconWrapper = document.getElementById('result-icon-wrapper');
+
+            if (score === 5) {
+                feedbackEl.textContent = 'ยอดเยี่ยมมาก! คุณมีความเข้าใจเรื่องอุปกรณ์เครือข่ายคอมพิวเตอร์และระดับชั้น OSI Layer อย่างแม่นยำครบถ้วน';
+                iconWrapper.innerHTML = '<i class="fa-solid fa-crown"></i>';
+            } else if (score >= 3) {
+                feedbackEl.textContent = 'ทำได้ดีมาก! คุณเข้าใจหน้าที่หลักของอุปกรณ์เครือข่ายส่วนใหญ่แล้ว ลองทบทวนจุดที่พลาดในตารางเปรียบเทียบอีกครั้งนะ';
+                iconWrapper.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+            } else {
+                feedbackEl.textContent = 'เริ่มต้นได้ดี! แนะนำให้ลองคลิกอ่านรายละเอียดในการ์ดอุปกรณ์แต่ละชนิดและทดลองกดแผนภาพจำลอง แล้วกลับมาทดสอบใหม่อีกครั้งครับ';
+                iconWrapper.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
+            }
+        }
+
+        document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+            currentQuestionIdx = 0;
+            score = 0;
+            quizResult.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            loadQuestion();
+        });
+
+        // ==========================================
+        // 9. INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDevices();
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
